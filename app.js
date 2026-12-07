@@ -31,7 +31,7 @@ const S={fresh:new Set(),folders:[],feeds:[],srcFor:null,items:[],sel:new Set(),
   set:{coverStyle:'classic',logins:true,theme:'aqua',calm:false,source:'auto',proxy:'none',custom:'',lang:'',device:'x3',cover:true,img:true,gray:true,wid:true,head:false,mode:'each',mTitle:'',mSub:'',mEd:''}};
 
 function save(){
-  try{localStorage.setItem(LS,JSON.stringify({folders:S.folders,feeds:S.feeds,items:S.items.filter(i=>!i.local).map(i=>({id:i.id,url:i.url,fid:i.fid||undefined,kept:i.kept||undefined,folderId:i.folderId||null,title:i.title||'',author:i.author||'',site:i.site||'',date:i.date||'',added:i.added})),set:S.set}))}catch(e){}
+  try{localStorage.setItem(LS,JSON.stringify({folders:S.folders,feeds:S.feeds,items:S.items.filter(i=>!i.local).map(i=>({id:i.id,url:i.url,from:i.from||undefined,fid:i.fid||undefined,kept:i.kept||undefined,folderId:i.folderId||null,title:i.title||'',author:i.author||'',site:i.site||'',date:i.date||'',added:i.added})),set:S.set}))}catch(e){}
   publishCount();
 }
 /* tell the extension icon which links are in the list */
@@ -448,7 +448,31 @@ function grabViaTab(url){
 const wordCount=(html,url)=>extractFromPage(html,url,optsFor(1)).words;
 const THIN=80; // fewer words than this usually means the article was not really there
 
+/* Substack's reader (substack.com/inbox/post/123, /home/post/p-123) draws posts with scripts, so
+   there is no text to read there. Look up the post's own address and read that instead. */
+function substackPostId(u){
+  try{const x=new URL(u);if(!/^(www\.)?substack\.com$/i.test(x.hostname))return '';
+    if(x.pathname==='/app-link/post')return (x.searchParams.get('post_id')||'').replace(/\D/g,'');
+    return (x.pathname.match(/^\/(?:inbox\/post|home\/post|@[^/]+)\/(?:p-)?(\d+)\/?$/)||[])[1]||'';
+  }catch(e){return ''}
+}
+async function followSubstackReader(it){
+  const id=substackPostId(it.url);if(!id)return;
+  let d;
+  try{d=JSON.parse((await fetchText('https://substack.com/api/v1/posts/by-id/'+id)).text)}catch(e){d=null}
+  const p=(d&&d.post)||{};
+  if(!/^https?:\/\//i.test(p.canonical_url||''))throw new Error('Substack did not give this post’s own address. Open the post, click its title, then save that page.');
+  if(it.src)return; // pasted by hand meanwhile
+  it.from=it.url;it.url=p.canonical_url;
+  // what was known came from the reader app, not from the post
+  it.title=p.title||'';it.author=((p.publishedBylines||[])[0]||{}).name||'';
+  it.site=(d.publication&&d.publication.name)||'';it.date=p.post_date||'';
+}
+/* the address an item has now, and the one it was saved with */
+const sameLink=(i,u)=>[i.url,i.from].some(v=>v&&normUrl(v)===normUrl(u));
 async function ensureSource(it){
+  if(it.src)return;
+  await followSubstackReader(it);
   if(it.src)return;
   const mode=S.set.source;
   const feed=it.feed;
@@ -1055,7 +1079,7 @@ function toast(msg,bad){const t=$('#toast');t.textContent=(bad?'\u2715 ':'\u2713
 function goTo(folderId){if(S.view!=='all')S.view=folderId||'inbox';S.q='';$('#q').value='';renderAll();const f=$('.list');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'})}
 const folderName=id=>id?((S.folders.find(f=>f.id===id)||{}).name||'folder'):'Inbox';
 function addItems(list,folderId){
-  const have=new Set(S.items.map(i=>i.url&&normUrl(i.url)).filter(Boolean));
+  const have=new Set(S.items.flatMap(i=>[i.url,i.from]).filter(Boolean).map(normUrl));
   let added=0,dup=0;const ids=[];
   for(const x of list){
     if(x.url){const k=normUrl(x.url);if(have.has(k)){dup++;continue}have.add(k)}
@@ -1357,7 +1381,8 @@ function takeQueue(){
     const fresh=[];let upd=0;
     for(const x of q){
       if(!x||(!x.url&&!x.html))continue;
-      const ex=x.url&&S.items.find(i=>i.url&&normUrl(i.url)===normUrl(x.url));
+      const ex=x.url&&S.items.find(i=>sameLink(i,x.url));
+      if(substackPostId(x.url))x.html=x.title=''; // the reader app's page holds no article
       let meta={};if(x.html){try{meta=pageMetaFromText(x.html,x.url)}catch(e){}}
       const src=x.html?{kind:'page',html:x.html,url:x.url||'https://local.invalid/'}:null;
       if(ex){if(src&&ex.status!=='ready'){ex.src=src;ex._art=null;ex.status='idle';ex.error='';if(!ex.title)ex.title=meta.title||'';S.sel.add(ex.id);loadItem(ex);upd++}continue}

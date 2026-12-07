@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Publisher privacy policy</title>
+<meta name="claude:search" content="Privacy policy for the E-Publisher Chrome extension, which saves web articles and turns them into EPUB books for e-readers. A plain, formal memo in black on white explaining what data stays in the browser and which outside services are contacted only when the user chooses them.">
+<style>
+/* VOICE formal, plain, reassuring
+   IDEA a well-set legal memo
+   PICTURE a summary table of where your data goes
+   COLOUR and TYPE white, black, one grey; Source Serif 4 + Inter
+   LAYOUT one calm column, summary first, sections under headings that state their point */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--line:light-dark(#ddd,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px)}
+h1{font:600 clamp(32px,5vw,44px)/1.1 Inter,system-ui,sans-serif;margin:0 0 .3em;text-wrap:balance}
+h2{font:600 21px/1.3 Inter,system-ui,sans-serif;margin:2.2em 0 .5em;text-wrap:balance}
+.meta{color:var(--mute);font:15px/1.5 Inter,system-ui,sans-serif;margin:0 0 2em}
+.lead{font-size:20px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font:15px/1.45 Inter,system-ui,sans-serif;margin:1.2em 0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:600}
+td:first-child{font-weight:600;width:34%}
+ul{padding-left:1.2em}li{margin:.35em 0}
+a{color:inherit;text-underline-offset:3px}
+.blank{border-bottom:1px solid var(--ink);padding:0 2px}
+footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);color:var(--mute);font:14px/1.5 Inter,system-ui,sans-serif}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap">
+</head>
+<body>
+<main>
+<h1>E-Publisher privacy policy</h1>
+<p class="meta">Applies to the E-Publisher Chrome extension. Last updated 7 December 2026.</p>
+
+<p class="lead">E-Publisher keeps your articles and books on your own computer. It has no account, no server of its own, no analytics and no advertising. It never sells or shares your data.</p>
+
+<h2>Where your data goes</h2>
+<table class="stack">
+<thead><tr><th>What</th><th>Where it goes</th><th>When</th></tr></thead>
+<tbody>
+<tr><td data-l="What">Saved links, articles, settings and your own cover image</td><td data-l="Where">Only your browser’s storage on this computer</td><td data-l="When">Always</td></tr>
+<tr><td data-l="What">The address of an article you add</td><td data-l="Where">The website that published it, to download the article and its pictures</td><td data-l="When">When you add a link</td></tr>
+<tr><td data-l="What">The address of an article</td><td data-l="Where">allorigins.win or corsproxy.io</td><td data-l="When">Only if you turn on a proxy in Settings</td></tr>
+<tr><td data-l="What">A Substack post number</td><td data-l="Where">substack.com, to find the post’s own address</td><td data-l="When">When you add a substack.com/inbox or /home link</td></tr>
+<tr><td data-l="What">Your finished EPUB</td><td data-l="Where">Your Xteink reader, directly over your home Wi-Fi</td><td data-l="When">Only when you press Send to an Xteink</td></tr>
+<tr><td data-l="What">Your finished EPUB</td><td data-l="Where">Amazon, BookDrop, reMarkable, BooxDrop or your webmail, uploaded by you</td><td data-l="When">Only when you choose Send to device and upload it</td></tr>
+</tbody>
+</table>
+
+<h2>Your articles stay in your browser</h2>
+<p>Everything you save is kept in your browser’s own storage on your computer: the list of links, the article text, your folders, your settings, your e-reader’s address and any cover image you upload. It is never sent to the developer. Removing an item, clearing site data or uninstalling the extension deletes it.</p>
+
+<h2>Reading a page means contacting that website</h2>
+<p>To save an article, E-Publisher reads the page you are on when you press its button, or downloads the address you added from the website that published it. If you allow it in Settings, it uses your existing logins so that articles you can already read, such as subscriber posts, come through. When a page only appears after it loads in a tab, E-Publisher may open it briefly in a background tab and close it again. The extension reads only the pages you ask it to save.</p>
+
+<h2>The proxy is optional and off by default</h2>
+<p>Some websites block apps from reading them. If you choose a proxy in Settings, the address of the article is sent to that service, allorigins.win or corsproxy.io, or to a proxy you run yourself, which fetches the page for you. Those services have their own privacy policies. Leave the proxy off to avoid them.</p>
+
+<h2>Substack reader links</h2>
+<p>Links such as substack.com/inbox/post/123 point to Substack’s reader app, which contains no article text. E-Publisher sends the post number to substack.com to find the post’s real address, then reads that page.</p>
+
+<h2>Sending a book to your e-reader is your choice</h2>
+<ul>
+<li><strong>Xteink</strong> (CrossPoint firmware): the book goes straight from your computer to the reader on your own network. No other service is involved.</li>
+<li><strong>Kindle, Kobo, tolino, reMarkable and Boox</strong>: E-Publisher saves the file and opens the service’s own page (Amazon Send to Kindle, BookDrop, reMarkable or BooxDrop). You upload the file there yourself. BookDrop is run by an independent developer, so files sent through it pass through their server.</li>
+<li><strong>Email</strong>: E-Publisher opens a new message in Gmail, Outlook or Yahoo Mail in your browser, with your e-reader’s address filled in. You attach the file and send it yourself.</li>
+</ul>
+<p>Each of these services has its own privacy policy. E-Publisher sends nothing to them by itself.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><strong>Read and change data on all websites</strong>: to read the articles you save, on whatever site they are on, and download their pictures.</li>
+<li><strong>Scripting</strong>: to copy the page you are reading when you press the button.</li>
+<li><strong>Context menus</strong>: for the right-click menu items.</li>
+<li><strong>Storage and unlimited storage</strong>: to keep saved pages, which can be larger than Chrome’s normal limit.</li>
+</ul>
+
+<h2>What E-Publisher never does</h2>
+<ul>
+<li>It does not collect personal information, browsing history or analytics.</li>
+<li>It does not sell, rent or share your data, or use it for advertising or credit decisions.</li>
+<li>It does not load or run code from the internet.</li>
+</ul>
+<p>E-Publisher’s use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the date at the top will be updated. For questions, write to <a href="mailto:sayhellotovanessa@gmail.com">sayhellotovanessa@gmail.com</a>.</p>
+
+<footer>E-Publisher is not affiliated with Amazon, Kobo, tolino, Xteink, PocketBook, Boox, reMarkable, Substack, Google, Microsoft or Yahoo.</footer>
+</main>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

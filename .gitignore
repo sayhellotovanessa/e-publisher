@@ -1,0 +1,3 @@
+# store upload packages
+*.zip
+.DS_Store
