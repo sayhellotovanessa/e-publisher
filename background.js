@@ -1,5 +1,28 @@
 const APP = chrome.runtime.getURL('app.html');
 
+// words shown outside the app page, in the language chosen in the app
+const WORDS = {
+  en: { open: 'Open E-Publisher', tabs: 'Send all tabs in this window', link: 'Send link to E-Publisher', page: 'Add this article to E-Publisher',
+        saved: 'Saved to E-Publisher.', linkSaved: 'Link saved to E-Publisher.', tabSaved: n => n + (n > 1 ? ' tabs' : ' tab') + ' saved to E-Publisher.' },
+  pt: { open: 'Abrir o E-Publisher', tabs: 'Enviar todas as abas desta janela', link: 'Enviar link ao E-Publisher', page: 'Adicionar este artigo ao E-Publisher',
+        saved: 'Salvo no E-Publisher.', linkSaved: 'Link salvo no E-Publisher.', tabSaved: n => n + (n > 1 ? ' abas salvas' : ' aba salva') + ' no E-Publisher.' }
+};
+async function words() {
+  const { lang } = await chrome.storage.local.get('lang');
+  const l = lang || (/^pt/i.test(chrome.i18n.getUILanguage()) ? 'pt' : 'en');
+  return WORDS[l] || WORDS.en;
+}
+async function makeMenus() {
+  const w = await words();
+  chrome.action.setTitle({ title: w.page });
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({ id: 'ep-open', title: w.open, contexts: ['action'] });
+    chrome.contextMenus.create({ id: 'ep-tabs', title: w.tabs, contexts: ['action'] });
+    chrome.contextMenus.create({ id: 'ep-link', title: w.link, contexts: ['link'] });
+    chrome.contextMenus.create({ id: 'ep-page', title: w.page, contexts: ['page'] });
+  });
+}
+
 async function findApp() {
   const cs = await chrome.runtime.getContexts({ contextTypes: ['TAB'], documentUrls: [APP] });
   if (!cs.length) return null;
@@ -50,7 +73,7 @@ function pageToast(tabId, text, bad) {
 async function addFromTab(tab) {
   try {
     await enqueue([await grabPage(tab.id)]);
-    pageToast(tab.id, 'Saved to E-Publisher.');
+    pageToast(tab.id, (await words()).saved);
   } catch (e) {
     warn(); // restricted page: nothing was saved
   }
@@ -58,22 +81,17 @@ async function addFromTab(tab) {
 chrome.action.onClicked.addListener(tab => addFromTab(tab));
 
 chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: 'ep-open', title: 'Open E-Publisher', contexts: ['action'] });
-    chrome.contextMenus.create({ id: 'ep-tabs', title: 'Send all tabs in this window', contexts: ['action'] });
-    chrome.contextMenus.create({ id: 'ep-link', title: 'Send link to E-Publisher', contexts: ['link'] });
-    chrome.contextMenus.create({ id: 'ep-page', title: 'Add this article to E-Publisher', contexts: ['page'] });
-  });
+  makeMenus();
   badge();
 });
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   try {
-    if (info.menuItemId === 'ep-link' && info.linkUrl) { await enqueue([{ url: info.linkUrl }]); if (tab) pageToast(tab.id, 'Link saved to E-Publisher.'); }
+    if (info.menuItemId === 'ep-link' && info.linkUrl) { await enqueue([{ url: info.linkUrl }]); if (tab) pageToast(tab.id, (await words()).linkSaved); }
     else if (info.menuItemId === 'ep-page' && tab) await addFromTab(tab);
     else if (info.menuItemId === 'ep-tabs') {
       const tabs = await chrome.tabs.query({ currentWindow: true });
       const items = tabs.filter(t => /^https?:/i.test(t.url || '')).map(t => ({ url: t.url, title: t.title || '' }));
-      if (items.length) { await enqueue(items); if (tab) pageToast(tab.id, items.length + (items.length > 1 ? ' tabs' : ' tab') + ' saved to E-Publisher.'); }
+      if (items.length) { await enqueue(items); if (tab) pageToast(tab.id, (await words()).tabSaved(items.length)); }
     }
     else if (info.menuItemId === 'ep-open') await openApp(true);
   } catch (e) { warn(); }
@@ -100,6 +118,6 @@ function warn() {
   chrome.action.setBadgeBackgroundColor({ color: '#8a1030' });
   setTimeout(badge, 2500);
 }
-chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && (ch.queue || ch.saved)) badge(); });
+chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && (ch.queue || ch.saved)) badge(); if (area === 'local' && ch.lang) makeMenus(); });
 chrome.runtime.onStartup.addListener(badge);
 badge();

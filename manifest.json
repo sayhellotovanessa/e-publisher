@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "E-Publisher: articles to e-ink EPUB",
-  "version": "1.2.0",
-  "description": "Save any article with one click and turn it into an EPUB for your e-ink reader. Your text stays exactly as written.",
+  "version": "1.2.1",
+  "description": "Save any article with one click and turn it into an EPUB for your e-ink reader. Every article stays exactly as written.",
   "permissions": [
     "storage",
     "unlimitedStorage",

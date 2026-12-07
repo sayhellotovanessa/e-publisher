@@ -962,7 +962,7 @@ async function build(){
 function defaultMagTitle(){
   const f=S.folders.find(f=>f.id===S.view)||feedOfView();
   const d=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});
-  return (f?(f.name||f.title||host(f.url)):'My reading')+' · '+d;
+  return (f?(f.name||f.title||host(f.url)):(window.epT?epT('My reading'):'My reading'))+' · '+d;
 }
 
 /* =============== rendering =============== */
@@ -1047,7 +1047,7 @@ function renderCoverPreview(){clearTimeout(cpvT);cpvT=setTimeout(async()=>{
   const seq=++cpvSeq,box=$('#cpv'),img=$('#cpvImg'),info=$('#cpvInfo');if(!box)return;
   const prof=DEVICES[S.set.device]||DEVICES.x3,sel=selectedItems(),mag=S.set.mode==='mag';
   const it=sel[0];let c;
-  $('#cpvLine').textContent='Cover preview.'+(prof.gray&&S.set.gray&&S.set.img?' Greyscale pictures.':'')+' Your words are never changed.';
+  $('#cpvLine').textContent='Cover preview.'+(prof.gray&&S.set.gray&&S.set.img?' Greyscale pictures.':'')+' The text is never changed.';
   if(!it)c={kicker:'Publication',title:'Your title here',sub:'',foot:'Author'};
   else if(mag)c={kicker:($('#mSub').value||'').trim()||'Magazine',title:($('#mTitle').value||'').trim()||defaultMagTitle(),sub:'',foot:sel.length+' articles'};
   else c={kicker:it.site||'Article',title:it.title||it.url||'Untitled',sub:'',foot:[it.author,it.date?fmtDate(it.date):''].filter(Boolean).join(' \u00b7 ')};
@@ -1337,7 +1337,7 @@ async function onSend(btn){
     if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(addr)){sendMsg('Type your reader’s email address first.',true);$('#sendAddr').focus();return}
     S.set[$('#sendDevice').value==='pocketbook'?'pbMail':'kindleMail']=addr;S.set.mailApp=$('#sendMail').value;save();
     const e=encodeURIComponent;
-    url=(MAIL[S.set.mailApp]||MAIL.gmail)[1](e(addr),e(sending.length>1?sending.length+' books':sending[0].title||sending[0].name),e('Attach: '+sending.map(b=>b.name).join(', ')));
+    url=(MAIL[S.set.mailApp]||MAIL.gmail)[1](e(addr),e(sending.length>1?(window.epT?epT(sending.length+' books'):sending.length+' books'):sending[0].title||sending[0].name),e((window.epT?epT('Attach:'):'Attach:')+' '+sending.map(b=>b.name).join(', ')));
   }
   try{
     const saving=saveBooks(); // start the download first, while the click still counts
