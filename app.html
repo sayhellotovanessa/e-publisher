@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cg%20stroke=%22%232a1a3a%22%20stroke-width=%223%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%3E%3Crect%20x=%2215%22%20y=%225%22%20width=%2234%22%20height=%2254%22%20rx=%227%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2220%22%20y=%2211%22%20width=%2224%22%20height=%2232%22%20rx=%222%22%20fill=%22%23ffd1ea%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M32%2037%2024%2029a5%205%200%200%201%208-6%205%205%200%200%201%208%206z%22%20fill=%22%23ff7fc2%22%20stroke-width=%222.2%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2251%22%20r=%223.2%22%20fill=%22%232a1a3a%22%20stroke=%22none%22/%3E%3C/g%3E%3Cpolygon%20points=%2253.0,5.0%2054.9,12.1%2062.0,14.0%2054.9,15.9%2053.0,23.0%2051.1,15.9%2044.0,14.0%2051.1,12.1%22%20fill=%22%23d9a8ff%22%20stroke=%22%232a1a3a%22%20stroke-width=%222.5%22%20stroke-linejoin=%22round%22/%3E%3Cpolygon%20points=%2210.0,42.0%2011.3,46.7%2016.0,48.0%2011.3,49.3%2010.0,54.0%208.7,49.3%204.0,48.0%208.7,46.7%22%20fill=%22%23ffb3dc%22%20stroke=%22%232a1a3a%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<title>E-Publisher: links to e-ink EPUB</title>
+<style>
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--ink:#23160E;--teal:#9BBCB7;--pink:#ff4fa3;--pink-deep:#e5348a;--cream:#f8f0ec;--soft:#E8B6B9;--ink-2:#3a2a20;--muted-on-dark:#c3a8a4;--text-on-dark:#f1e4df;--muted-on-cream:#4d3a2f;--rule:#c9b9ad;--sel:#fff3f8;
+ --page:var(--teal);--card:var(--cream);--text:var(--ink);--text2:var(--muted-on-cream);--dark:var(--ink);--field:#fff;--warn:#8a1030;--blue:var(--pink-deep);--line:var(--rule);
+ --head:'Fredoka','Trebuchet MS',system-ui,sans-serif;--body:'Nunito Sans','Trebuchet MS',system-ui,sans-serif;color-scheme:light}
+[data-theme=midnight]{--page:#140c07;--card:#2f2119;--text:#f8f0ec;--text2:#d9c4be;--dark:#23160E;--field:#3a2a20;--rule:#6a564a;--sel:#46242f;--warn:#ffb482;color-scheme:dark}
+[data-theme=contrast]{--ink:#000;--pink:#ffcc00;--pink-deep:#00448a;--ink-2:#222;--muted-on-dark:#fff;--text-on-dark:#fff;--muted-on-cream:#000;--page:#fff;--card:#fff;--text:#000;--text2:#000;--dark:#000;--rule:#000;--sel:#fff3c4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--page);color:var(--text);font:600 14px/1.45 var(--body)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--pink-deep);outline-offset:2px}
+
+/* buttons: outlined pills; .primary pink, .blue ink with pink text */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none;border:2px solid currentColor;border-radius:99px;background:transparent;color:var(--text);padding:7px 16px;font:700 13.5px/1.2 var(--body)}
+.btn:hover{text-decoration:underline;text-underline-offset:3px}
+.btn.sm{font-size:12.5px;padding:5px 14px}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--ink);font:600 17px/1.2 var(--head)}
+.btn.primary.sm{font:700 12.5px/1.2 var(--body)}
+.btn.blue{background:var(--dark);border-color:var(--dark);color:var(--pink)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.link{background:none;border:0;padding:2px 0;cursor:pointer;color:var(--text);font:700 12.5px var(--body);text-decoration:underline;text-underline-offset:3px}
+input[type=text],input[type=url],input[type=search],select,textarea{width:100%;background:var(--field);border:2px solid var(--text);border-radius:14px;padding:8px 14px;font:600 15px var(--body);color:var(--text)}
+textarea{resize:vertical;min-height:90px}
+input[type=checkbox],input[type=radio]{accent-color:var(--pink-deep)}
+label.f{display:flex;flex-direction:column;gap:4px;font:700 12px var(--body)}
+label.f.row2{flex-direction:row;align-items:center;gap:8px}
+h2,h3{font-family:var(--head);font-weight:600}
+.hint{font-size:13px;color:var(--text2);margin:6px 0}
+.status{min-height:1.4em;font-size:13px}
+.minirow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.addrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.addrow select{width:auto;min-width:160px}
+.newf{display:flex;gap:6px;margin-top:8px}
+
+/* layout */
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.side{background:var(--dark);color:var(--text-on-dark);padding:26px 20px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
+.main{padding:28px 32px 56px;min-width:0;max-width:1016px}
+.headline{margin:0;font:600 38px/1.05 var(--head)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:24px;align-items:start;margin-top:20px}
+
+/* sidebar */
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.tile{flex:none;width:56px;height:56px;border-radius:18px;background:var(--pink);display:flex;align-items:center;justify-content:center}
+.logo h1{margin:0;font:600 24px/1 var(--head);color:var(--pink);white-space:nowrap}
+.side h2,.side summary{margin:16px 0 4px 16px;font:700 11px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted-on-dark)}
+.folders{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;flex:none}
+.fold{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;border:0;border-radius:99px;background:transparent;color:var(--text-on-dark);padding:11px 16px;font:500 16px/1.2 var(--head)}
+.fold>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.fold .n{font:600 13px var(--body);border:1.5px solid #b79a96;border-radius:99px;padding:0 9px}
+.fold.on{background:var(--pink);color:var(--ink);font-weight:600}
+.fold.on .n{background:var(--ink);border-color:var(--ink);color:var(--pink)}
+.side .btn{color:var(--text-on-dark);border-color:#8a726d;font:500 15px/1.2 var(--head);padding:8px 16px}
+.side .btn.blue{background:transparent;border-color:var(--pink);color:var(--pink)}
+.side .minirow{margin:8px 8px 0}
+.side .stackbtns{display:flex;flex-direction:column;gap:8px;margin:12px 8px 0}
+.side .hint{color:var(--muted-on-dark);margin:6px 16px}
+.side .newf{margin:8px 8px 0}
+.side input[type=text]{background:var(--ink-2);border-color:var(--ink-2);color:var(--text-on-dark);border-radius:99px;min-width:0;font-size:13.5px;padding:6px 14px}
+.side input::placeholder{color:var(--muted-on-dark)}
+.side details{flex:none}
+.side summary{cursor:pointer}
+.sidefoot{margin:auto 8px 0;padding-top:18px;display:flex;gap:8px}
+.sidefoot .btn{flex:1;background:var(--ink-2);border-color:var(--ink-2);font:600 14px var(--body);padding:8px 4px;white-space:nowrap}
+
+/* add bar */
+.bar-in{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border-radius:34px;padding:8px 8px 8px 24px}
+.bar-in textarea{flex:1 1 220px;width:auto;min-height:0;height:42px;max-height:160px;field-sizing:content;resize:none;border:0;border-radius:12px;background:transparent;padding:10px 0;white-space:pre;font-size:16px;line-height:22px}
+.bar-in textarea::placeholder{color:var(--text2)}
+.bar-in .btn.primary{padding:11px 26px}
+.addmeta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 0 24px}
+.addmeta select{width:auto;border-radius:99px;padding:3px 10px;font-size:13px;background:var(--card)}
+
+/* shelf */
+.list{background:var(--card);border-radius:30px;padding:22px 22px 10px;min-width:0}
+.shelfhead{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.shelftitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.shelfhead h2{margin:0;font-size:26px;line-height:1.2;overflow-wrap:anywhere}
+#listCount{font:700 13.5px var(--body);color:var(--text2)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.tools input[type=search]{flex:1;min-width:120px;width:auto}
+.tools input[type=search],.tools select{border-radius:99px;padding:4px 12px;font-size:12.5px}
+.tools select{width:auto}
+.items{list-style:none;margin:0;padding:0}
+.row{display:flex;gap:14px;padding:14px 4px;border-top:2px dotted var(--rule)}
+.row.sel{background:var(--sel);border-radius:16px}
+.row.fresh{outline:3px solid var(--pink-deep);outline-offset:-3px;border-radius:16px}
+.chk{display:flex;flex-direction:column;align-items:center;gap:6px;width:32px;flex:none;padding-top:2px}
+.chk input{width:22px;height:22px;margin:0}
+.ord{font:700 13px var(--body)}
+.thumb{position:relative;flex:none;width:56px;height:56px;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#9BBCB7 0%,#5d7f7a 60%,#23160E 100%)}
+.thumb.t1{background:linear-gradient(150deg,#E8B6B9 0%,#b8797d 55%,#23160E 100%)}
+.thumb.t2{background:linear-gradient(150deg,#cfe0dc 0%,#9BBCB7 55%,#3a5753 100%)}
+.thumb.t3{background:linear-gradient(150deg,#f3d3d5 0%,#E8B6B9 50%,#8a5f5c 100%)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.thumb::after,.cpv .pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#ff4fa3 26%,transparent 30%) 0 0/7px 7px;opacity:.55;-webkit-mask-image:linear-gradient(120deg,transparent,#000);mask-image:linear-gradient(120deg,transparent,#000)}
+.calm .thumb::after,.calm .cpv .pic::after{display:none}
+.rb{flex:1;min-width:0}
+.rh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rt{font:600 21px/1.15 var(--head);overflow-wrap:anywhere}
+.tag{display:inline-block;padding:2px 11px;border:1.5px solid var(--text);border-radius:99px;font:600 12px var(--body)}
+.rs{font-size:13px;margin-top:4px;color:var(--text2);overflow-wrap:anywhere}
+.ra{display:flex;gap:2px 12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.ra .link{min-width:24px;min-height:24px;color:var(--text2)}
+.rside{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+.err{font-size:13px;font-weight:700;margin-top:6px}
+.srcbox{margin-top:8px;padding:8px 10px;border:2px dashed var(--text);border-radius:14px;background:var(--field);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 12.5px var(--body)}
+.srcbox b{flex:1 1 100%}
+/* status chips differ by shape and border, not only colour */
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 13px 3px 6px;border-radius:99px;border:2px solid var(--text);background:var(--card);color:var(--text);font:700 12.5px var(--body)}
+.chip .ic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px}
+.chip.ready{background:var(--ink);border-color:var(--ink);color:var(--pink)}
+.chip.ready .ic{border-radius:50%;background:var(--pink);color:var(--ink)}
+.chip.error{border-style:dashed;background:var(--field);font-weight:800}
+.chip.error .ic{border:2px solid currentColor;border-radius:6px}
+.chip.loading{border-style:dotted}
+.chip.saved,.chip.newc{padding:2px 11px;border-width:1.5px;font-size:12px;background:transparent}
+.empty{text-align:center;padding:34px 12px;border-top:2px dotted var(--rule)}
+.empty p{margin:0 0 14px;font:500 18px var(--head)}
+
+/* make card */
+.make{background:var(--dark);color:var(--text-on-dark);border-radius:32px;padding:22px;min-width:0}
+.make h2{margin:0;font-size:24px;color:var(--pink)}
+.make .hint{color:var(--text-on-dark)}
+.seg{display:flex;margin-top:14px;background:var(--ink-2);border-radius:99px;padding:4px}
+.seg label{position:relative;flex:1;text-align:center;padding:8px 0;border-radius:99px;cursor:pointer;font:600 14px var(--head)}
+.seg label.on{background:var(--pink);color:var(--ink)}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:focus-within{outline:3px solid var(--pink-deep);outline-offset:2px}
+.stack{display:flex;flex-direction:column;gap:12px}
+#magFields{margin-top:14px}
+.make label.f{color:var(--pink)}
+.make input[type=text],.make select{background:var(--ink-2);border-color:var(--ink-2);color:var(--text-on-dark)}
+.make input::placeholder{color:var(--muted-on-dark)}
+.cpv{display:flex;gap:16px;margin-top:18px;align-items:center}
+.cpv .pic{position:relative;flex:none;width:100px;height:150px;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#9BBCB7 0%,#5d7f7a 60%,#23160E 100%)}
+.cpv .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;z-index:1}
+.cpv.off .pic{opacity:.35}
+.cpv p{margin:0;font:600 13.5px/1.45 var(--body)}
+.cpv small{display:block;margin-top:6px;font-size:12px;color:var(--muted-on-dark)}
+.make>.btn.big{margin-top:20px;width:100%;justify-content:space-between;padding:14px 20px;font-size:19px}
+.make>.btn:not(.big),.make .minirow .btn{color:var(--text-on-dark);border-color:var(--muted-on-dark)}
+.make .btn.blue{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.make .minirow .btn.blue{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.opts label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.opts input{margin:2px 0 0;width:17px;height:17px;flex:none}
+.opts small{display:block;color:var(--text2)}
+.make .opts small{color:var(--muted-on-dark)}
+.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.covers button{display:flex;flex-direction:column;gap:4px;align-items:center;padding:6px;cursor:pointer;background:var(--ink-2);color:var(--text-on-dark);border:2px solid var(--ink-2);border-radius:14px;font:600 12px/1.2 var(--body)}
+.covers button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--ink);font-weight:800}
+.covers .th{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/3;background:#fff;color:#000;border-radius:8px;overflow:hidden}
+.covers .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.covers .th b{font-size:28px}
+.bar{height:12px;border-radius:99px;background:var(--ink-2);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .2s}
+.outs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.outs li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px 8px 14px;border-radius:14px;background:var(--ink-2)}
+.outs .nm{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:13px}
+.outs .sz{display:block;font-weight:600;color:var(--muted-on-dark)}
+.note{border:2px dashed currentColor;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:13px}
+.note.info{border-style:solid}
+.welcome{margin:14px 0 0;padding:18px 22px;border-radius:30px;background:var(--card)}
+.welcome ol{margin:6px 0 10px;padding-left:1.3em}
+.main>.note.info{border:0;border-radius:99px;background:var(--card);padding:8px 24px;margin:14px 0 0}
+
+/* dialogs */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(20,12,7,.6);display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
+.sheet{width:100%;max-width:760px;background:var(--card);color:var(--text);border-radius:30px;padding:24px}
+.modal.wide>.sheet{max-width:900px}
+.mhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mhead h3{margin:0 auto 0 0;font-size:26px}
+.mhead [data-close]{width:36px;height:36px;padding:0;flex:none}
+.feedlist{max-height:46vh;overflow:auto;margin:10px 0;padding:4px}
+.frow{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;border-top:2px dotted var(--rule);cursor:pointer}
+.frow:has(input:checked){background:var(--sel);border-radius:16px}
+.frow input{margin:0;width:22px;height:22px;flex:none}
+.frow b{font:600 17px/1.2 var(--head)}
+.frow .d{font-size:13px;color:var(--text2)}
+.steps{margin:8px 0 12px;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+kbd{font:800 12px var(--body);border:1.5px solid currentColor;border-radius:6px;padding:0 .4em}
+pre.code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--field);border:2px solid var(--rule);border-radius:14px;padding:10px;font-size:12px;max-height:220px;overflow:auto}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:800}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;width:max-content;max-width:min(92vw,520px);padding:12px 22px;border-radius:99px;background:var(--ink);color:var(--pink);font-weight:800}
+.reader{background:#fbfaf6;color:#111;border-radius:16px;border:2px solid var(--rule);padding:22px 26px;max-height:62vh;overflow:auto;font:17px/1.55 Georgia,"Iowan Old Style",serif;max-width:640px;margin:0 auto}
+.reader .kicker{text-align:center;font:700 .68em/1 sans-serif;letter-spacing:.2em;text-transform:uppercase;border-top:3px double #000;border-bottom:1px solid #000;padding:.6em 0;margin:0 0 1em}
+.reader .title{text-align:center;font-size:1.75em;line-height:1.14;margin:.2em 0 .3em}
+.reader .subtitle{text-align:center;font-style:italic;margin:0 0 1em}
+.reader .byline{text-align:center;font-weight:700;margin:.2em 0}
+.reader .dateline{text-align:center;font-size:.85em;margin:.1em 0}
+.reader .src{text-align:center;font:.68em/1.3 sans-serif;margin:.6em 0 0;overflow-wrap:anywhere}
+.reader hr.short{width:30%;border:0;border-top:2px solid #000;margin:1.1em auto}
+.reader h2,.reader h3,.reader h4{font-family:sans-serif;line-height:1.2;margin:1.3em 0 .4em}
+.reader img{max-width:100%;height:auto;display:block;margin:.8em auto}
+.reader blockquote{border-left:3px solid #000;margin:1em .4em 1em 1em;padding-left:.8em;font-style:italic}
+.reader table{border-collapse:collapse;font-size:.85em;width:100%}.reader td,.reader th{border:1px solid #000;padding:.25em .4em}
+.reader pre{white-space:pre-wrap;border:1px solid #000;padding:.5em;font-size:.8em}
+.reader .embed,.reader .imgnote{border:1px dashed #000;padding:.4em .6em;text-align:center;font-style:italic;font-size:.85em}
+.reader .fig,.reader figure{text-align:center;margin:1em 0}.reader figcaption{font-size:.8em;font-style:italic}
+
+[data-theme=contrast] :is(.list,.bar-in,.welcome,.sheet,.main>.note.info){border:2px solid #000}
+@media (max-width:1100px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;height:auto;overflow:visible;padding:18px 16px}
+ .folders{flex-direction:row;flex-wrap:wrap}
+ .fold{width:auto}
+ .side .stackbtns{flex-direction:row;flex-wrap:wrap}
+ .sidefoot{margin-top:0;max-width:360px}
+ .main{padding:20px 16px 56px;max-width:none}
+ .work{grid-template-columns:minmax(0,1fr)}
+ .btn,.btn.sm,.link,.fold,.seg label,.tools input[type=search],.tools select,.side input[type=text]{min-height:44px}
+ .mhead [data-close]{width:44px;height:44px}
+}
+@media (max-width:600px){
+ .row{flex-wrap:wrap}
+ .thumb{display:none}
+ .rside{flex-direction:row;width:100%;justify-content:space-between;padding-left:46px}
+ .headline{font-size:30px}
+ .bar-in{padding:10px 14px;border-radius:26px}
+ .bar-in textarea{flex-basis:100%}
+ .bar-in .btn.primary{flex:1 1 100%}
+ .addmeta{margin-left:4px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="side lib" aria-label="Library">
+  <div class="logo"><div class="tile"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#23160E" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="15" y="5" width="34" height="54" rx="7" fill="#fff"/><rect x="20" y="11" width="24" height="32" rx="2" fill="#9BBCB7" stroke-width="2.6"/><path d="M32 37 24 29a5 5 0 0 1 8-6 5 5 0 0 1 8 6z" fill="#e5348a" stroke-width="2.4"/><circle cx="32" cy="51" r="3.2" fill="#23160E" stroke="none"/></g><polygon points="53,5 54.9,12.1 62,14 54.9,15.9 53,23 51.1,15.9 44,14 51.1,12.1" fill="#fff" stroke="#23160E" stroke-width="2.6" stroke-linejoin="round"/><polygon points="10,42 11.3,46.7 16,48 11.3,49.3 10,54 8.7,49.3 4,48 8.7,46.7" fill="#23160E" stroke="#23160E" stroke-width="2" stroke-linejoin="round"/></svg></div><h1>E-Publisher</h1></div>
+  <h2>Library</h2>
+  <ul class="folders" id="folders"></ul>
+  <div class="minirow" id="folderTools"></div>
+  <form class="newf" id="newF"><input type="text" id="newName" placeholder="New folder name" aria-label="New folder name" maxlength="60"><button class="btn sm" type="submit">Add</button></form>
+  <h2>Feeds</h2>
+  <ul class="folders" id="feeds"></ul>
+  <p class="hint" id="feedsHint">Subscribe to a blog or Substack and read it here. Pick entries for a magazine or one EPUB.</p>
+  <div class="stackbtns"><button class="btn blue" id="bAddFeed" type="button">+ Add a feed</button><button class="btn" id="bRefAll" type="button">Refresh all</button></div>
+  <details><summary>Library file</summary>
+    <p class="hint">Your links and folders are remembered in this browser. Save a copy to keep them safe or move them to another device.</p>
+    <div class="minirow"><button class="btn sm" id="bExp" type="button">Save library</button><button class="btn sm" id="bImp" type="button">Load library</button></div></details>
+  <div class="sidefoot"><button class="btn" id="bHelp" type="button">How it works</button><button class="btn" id="bSet" type="button">Settings</button></div>
+</aside>
+
+<main class="main">
+  <section aria-labelledby="hAdd">
+    <h2 class="headline" id="hAdd">Add something to read.</h2>
+    <div class="bar-in">
+      <textarea id="links" rows="1" aria-label="Paste links, one per line" placeholder="Paste links, one per line"></textarea>
+      <button class="btn sm" id="bFeed" type="button">Feed</button>
+      <button class="btn sm" id="bFiles" type="button">Files</button>
+      <button class="btn sm" id="bPaste" type="button">Paste source</button>
+      <button class="btn primary" id="bAdd" type="button">Add links</button>
+      <input type="file" id="fileIn" multiple hidden accept=".html,.htm,.xml,.rss,.atom,.opml,.txt,.json,text/html,text/xml,application/xml,application/json,text/plain">
+    </div>
+    <div class="addmeta"><label class="f row2">Save into <select id="addTo" aria-label="Folder to add into"></select></label><span class="status" id="addMsg" role="status"></span></div>
+  </section>
+  <div class="welcome" id="welcome" hidden><b>Your first article is in.</b>
+    <ol><li>It is already ticked below. Press the <b>Make EPUB</b> button.</li>
+    <li>Want more? Keep reading and press the E-Publisher button on any other article. Each one is added here.</li>
+    <li>Tick several and choose <b>Magazine</b> to put them in a single book.</li></ol>
+    <button class="btn sm blue" id="welcomeOk" type="button">Got it</button></div>
+  <p class="note info" id="extNote" hidden>Browser extension connected: links are read directly, with your own sign-ins, so most pages just work. Use the extension button on any article to save it here.</p>
+
+  <div class="work">
+    <section class="list" aria-labelledby="listTitle">
+      <div class="shelfhead">
+        <div class="shelftitle"><h2 id="listTitle">All reading</h2><span id="listCount"></span></div>
+        <div class="minirow"><button class="btn sm" id="bAll" type="button">Select all</button><button class="btn sm blue" id="bFetch" type="button">Fetch selected</button></div>
+      </div>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search this list" aria-label="Search this list">
+        <button class="btn sm" id="bNone" type="button">Select none</button>
+        <select id="moveTo" aria-label="Move selected articles to"></select>
+        <button class="btn sm" id="bMove" type="button">Move</button>
+        <button class="btn sm" id="bDel" type="button">Remove selected</button>
+      </div>
+      <ul class="items" id="items"></ul>
+    </section>
+
+    <aside class="make" aria-label="Make EPUB">
+      <h2>Make an EPUB</h2>
+      <div class="seg" role="radiogroup" aria-label="What to make">
+        <label id="lEach" title="A separate EPUB for each selected link"><input type="radio" name="mode" value="each" checked>One each</label>
+        <label id="lMag" title="All selected articles in one EPUB"><input type="radio" name="mode" value="mag">Magazine</label>
+      </div>
+      <div class="stack" id="magFields" hidden>
+        <label class="f">Title<input type="text" id="mTitle" maxlength="120"></label>
+        <label class="f">Issue line (optional)<input type="text" id="mSub" maxlength="120" placeholder="Winter reading, issue 1"></label>
+        <label class="f">Edited by (optional)<input type="text" id="mEd" maxlength="80"></label>
+      </div>
+      <label class="f" style="margin-top:12px">Reader<select id="device"></select></label>
+      <div class="cpv" id="cpv"><div class="pic"><img id="cpvImg" alt="Preview of the book cover" hidden></div><div><p id="cpvLine">Cover preview. Your words are never changed.</p><small id="cpvInfo">Pick an article to see its cover.</small></div></div>
+      <button class="btn primary big" id="bBuild" type="button"><span id="buildLabel">Make EPUB</span><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <p class="hint" id="selInfo"></p>
+      <button class="btn" id="bStop" type="button" hidden style="width:100%;margin-top:8px">Stop</button>
+      <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div id="notes"></div>
+      <ul class="outs" id="outs"></ul>
+      <div class="minirow" id="zipRow" hidden><button class="btn blue" id="bZip" type="button">Download all as .zip</button></div>
+      <div id="coverPick">
+      <div class="covers" role="group" aria-label="Cover design">
+        <button type="button" data-cover="classic" aria-pressed="true"><span class="th"><img alt=""></span>Classic</button>
+        <button type="button" data-cover="slab" aria-pressed="false"><span class="th"><img alt=""></span>Slab</button>
+        <button type="button" data-cover="letter" aria-pressed="false"><span class="th"><img alt=""></span>Big letter</button>
+        <button type="button" data-cover="grid" aria-pressed="false"><span class="th"><img alt=""></span>Grid</button>
+        <button type="button" data-cover="own" aria-pressed="false"><span class="th"><b aria-hidden="true">+</b><img alt="" hidden></span>Your own</button>
+      </div>
+      <div class="minirow" id="ownTools" hidden><button class="btn sm" type="button" id="coverReplace">Replace picture</button><button class="btn sm" type="button" id="coverRemove">Remove picture</button></div>
+      <p class="hint">Your own picture is shown whole, without cropping. A tall 2:3 picture fits best.</p>
+      <input type="file" id="coverIn" accept="image/*" hidden>
+    </div>
+      <div class="opts">
+      <label><input type="checkbox" id="oCover" checked><span>Add a cover<small>Pick a design or use your own picture</small></span></label>
+      <label><input type="checkbox" id="oImg" checked><span>Keep pictures<small>Saved inside the book</small></span></label>
+      <label><input type="checkbox" id="oGray" checked><span>Tune pictures for e-ink<small>Greyscale and sized for the screen</small></span></label>
+      <label><input type="checkbox" id="oWid" checked><span>Hide web-only widgets<small>Subscribe, share and like buttons. Article text is never touched.</small></span></label>
+      <label><input type="checkbox" id="oHead"><span>Section headings in the contents</span></label>
+    </div>
+    </aside>
+  </div>
+</main>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<!-- feed browser -->
+<div class="modal wide" id="dFeed" hidden role="dialog" aria-modal="true" aria-labelledby="tFeed"><div class="sheet">
+  <div class="mhead"><h3 id="tFeed">Add a feed</h3><button class="btn" type="button" data-close aria-label="Close">✕</button></div>
+  <p class="hint">Enter a Substack name (for example <b>name.substack.com</b>), a blog address, or a feed address. Subscribe to keep it in your Feeds list and read it like a reader, or just add a few entries to a folder.</p>
+  <form id="feedForm" class="addrow" style="margin-top:0"><input type="text" id="feedUrl" placeholder="name.substack.com or https://blog.example/feed" aria-label="Feed or blog address" style="flex:1;min-width:200px;width:auto"><button class="btn blue" type="submit">Load entries</button></form>
+  <label class="f" id="opmlWrap" hidden style="margin-top:8px">Feeds in your OPML file<select id="opmlSel"></select></label>
+  <div class="status" id="feedMsg" role="status"></div>
+  <div id="feedBox" hidden>
+    <div class="tools" style="margin-top:8px"><button class="btn sm" id="fAll" type="button">Select all</button><button class="btn sm" id="fNone" type="button">Select none</button><input type="search" id="fQ" placeholder="Filter entries" aria-label="Filter entries"><span class="hint" id="fCount"></span></div>
+    <div class="feedlist" id="feedList"></div>
+    <div class="addrow"><label class="f row2" style="flex-direction:row;align-items:center;gap:8px">Save into <select id="feedTo" aria-label="Folder"></select></label><button class="btn" id="fAdd" type="button">Add selected to folder</button></div>
+    <div class="addrow"><button class="btn primary" id="fSub" type="button">Subscribe to this feed</button><span class="hint">Keeps every entry in your Feeds list. Refresh it any time.</span></div>
+  </div>
+</div></div>
+
+<!-- paste source -->
+<div class="modal" id="dSrc" hidden role="dialog" aria-modal="true" aria-labelledby="tSrc"><div class="sheet">
+  <div class="mhead"><h3 id="tSrc">Paste page source</h3><button class="btn" type="button" data-close aria-label="Close">✕</button></div>
+  <p class="note info" id="srcFor" hidden></p>
+  <ol class="steps">
+    <li><b>Open the article</b> in your browser. <a class="btn sm" id="srcOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the page ↗</a></li>
+    <li><b>Copy its page source:</b> press <kbd>Ctrl</kbd>+<kbd>U</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>U</kbd>, in Safari <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>U</kbd>), then select all (<kbd>Ctrl/Cmd</kbd>+<kbd>A</kbd>) and copy (<kbd>Ctrl/Cmd</kbd>+<kbd>C</kbd>). On a phone, use the helper in “How it works”.</li>
+    <li><b>Paste it into the big box below.</b> It has to be pasted by you: nothing is fetched, and nothing leaves this device.</li>
+  </ol>
+  <label class="f">Original address (so links and pictures resolve)<input type="url" id="srcUrl" placeholder="https://…"></label>
+  <label class="f" style="margin-top:8px">Paste the page source here<textarea id="srcHtml" style="min-height:200px" placeholder="Paste here (Ctrl/Cmd+V). It will start with something like <!DOCTYPE html> or <html …"></textarea></label>
+  <div class="addrow"><label class="f row2" id="srcToW" style="flex-direction:row;align-items:center;gap:8px">Save into <select id="srcTo" aria-label="Folder"></select></label><button class="btn primary" id="srcAdd" type="button">Add article</button><span class="status" id="srcMsg"></span></div>
+</div></div>
+
+<!-- settings -->
+<div class="modal" id="dSet" hidden role="dialog" aria-modal="true" aria-labelledby="tSet"><div class="sheet">
+  <div class="mhead"><h3 id="tSet">Settings</h3><button class="btn" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="stack">
+    <label class="f">Look<select id="sTheme"><option value="aqua">Mint night</option><option value="midnight">Mint night, darker</option><option value="contrast">High contrast</option></select></label>
+    <div class="opts"><label><input type="checkbox" id="sCalm"><span>Calm mode<small>No dot patterns on pictures</small></span></label></div>
+    <div class="opts" id="sLoginsW" hidden><label><input type="checkbox" id="sLogins"><span>Use my sign-ins when reading links<small>Extension only. Lets E-Publisher read pages you can already read in this browser, such as your own paid subscriptions.</small></span></label></div>
+    <label class="f">Where to take the text from<select id="sSource"><option value="auto">Automatic: feed text when it is the full article, otherwise the web page</option><option value="page">Always the web page</option><option value="feed">Always the feed (when there is one)</option></select></label>
+    <label class="f">Reading helper for blocked sites (CORS proxy)<select id="sProxy"><option value="none">None: ask the sites directly</option><option value="allorigins">api.allorigins.win (third party)</option><option value="corsproxy">corsproxy.io (third party)</option><option value="custom">My own address…</option></select></label>
+    <label class="f" id="sCustomW" hidden>Your proxy address, with <b>{url}</b> where the page address goes<input type="text" id="sCustom" placeholder="https://my-proxy.example/?url={url}"></label>
+    <p class="hint">A proxy sees every address you load through it. Direct reading is always tried first, and the proxy is used only if that fails. Details are in “How it works”.</p>
+    <label class="f">Language for new items without one<input type="text" id="sLang" maxlength="12" placeholder="en"></label>
+  </div>
+</div></div>
+
+<!-- help -->
+<div class="modal wide" id="dHelp" hidden role="dialog" aria-modal="true" aria-labelledby="tHelp"><div class="sheet">
+  <div class="mhead"><h3 id="tHelp">How it works</h3><button class="btn" type="button" data-close aria-label="Close">✕</button></div>
+  <p><b>Your text stays your text.</b> E-Publisher takes the article exactly as the author published it: no summaries, no rewriting. It only drops page furniture such as menus, scripts and, if you leave that option on, subscribe and share buttons, then lays the text out for small e-ink screens with a neat header (publication, title, subtitle, author, date, source).</p>
+  <details open><summary>Why some links cannot be read directly</summary>
+    <p>A web page is only allowed to read another website when that site says so (this rule is called CORS). Many blogs and Substack pages do not. When a link fails you have four ways forward:</p>
+    <ol><li><b>Browse a feed.</b> Feeds are often readable, and many contain the whole article.</li>
+    <li><b>Paste page source.</b> Open the article, copy its source or use the helper below, and paste it in. Nothing is fetched.</li>
+    <li><b>Open files.</b> Saved .html pages, feed files (.xml, .rss, .atom) and OPML lists can be dropped in.</li>
+    <li><b>Use a proxy.</b> Pick a helper in Settings, or run your own (below). Pictures are fetched the same way.</li></ol>
+    <p>Inside Claude’s preview, outside connections are blocked completely. For fetching links, save this page as a file and open it from your computer.</p></details>
+  <details><summary>Helper to copy a page from your browser</summary>
+    <p>Make a bookmark and paste this as its address. Click it on any article, then choose “Paste page source” here and paste.</p>
+    <pre class="code" id="bkm"></pre><button class="btn sm" type="button" id="bkmCopy">Copy helper</button></details>
+  <details><summary>Run your own private proxy (free Cloudflare Worker)</summary>
+    <p>Create a Worker, paste this in, deploy, then use <b>https://your-worker.workers.dev/?url={url}</b> as your proxy address in Settings.</p>
+    <pre class="code" id="wrk"></pre><button class="btn sm" type="button" id="wrkCopy">Copy code</button></details>
+  <details><summary>Reading on the Xteink X3</summary>
+    <p>The X3 has a 3.7-inch greyscale screen at 528 × 792 pixels and a very small memory. The default profile makes small baseline JPEG pictures that fit that width, keeps the layout to simple styles the firmware can follow, and splits nothing into huge files. Copy the .epub files to the SD card (a magazine is one file, one book per article gives you many).</p></details>
+  <details><summary>Colour and contrast</summary>
+    <p>States are shown with symbols and words as well as colour: ✓ Ready, ✕ Problem, … Fetching, ○ Not fetched. Selected items get a ticked box, a tinted row and a number. Each state also has its own border style, so they stay clear without colour. Settings also has a high-contrast look and a calm mode.</p></details>
+</div></div>
+
+<!-- preview -->
+<div class="modal wide" id="dPrev" hidden role="dialog" aria-modal="true" aria-labelledby="tPrev"><div class="sheet">
+  <div class="mhead"><h3 id="tPrev">Preview</h3><span class="status" id="prevMsg"></span><button class="btn" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="reader" id="reader" tabindex="0"></div>
+</div></div>
+
+<script src="jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

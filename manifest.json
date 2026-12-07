@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "E-Publisher: articles to e-ink EPUB",
+  "version": "1.1.0",
+  "description": "Press one button on any article and it lands in E-Publisher, ready to become an EPUB for your e-ink reader. Text stays exactly as written.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Add this article to E-Publisher",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "short_name": "E-Publisher",
+  "minimum_chrome_version": "116"
+}
