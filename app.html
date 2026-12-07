@@ -32,7 +32,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.blue{background:var(--dark);border-color:var(--dark);color:var(--pink)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .link{background:none;border:0;padding:2px 0;cursor:pointer;color:var(--text);font:700 12.5px var(--body);text-decoration:underline;text-underline-offset:3px}
-input[type=text],input[type=url],input[type=search],select,textarea{width:100%;background:var(--field);border:2px solid var(--text);border-radius:14px;padding:8px 14px;font:600 15px var(--body);color:var(--text)}
+input[type=text],input[type=url],input[type=email],input[type=search],select,textarea{width:100%;background:var(--field);border:2px solid var(--text);border-radius:14px;padding:8px 14px;font:600 15px var(--body);color:var(--text)}
 textarea{resize:vertical;min-height:90px}
 input[type=checkbox],input[type=radio]{accent-color:var(--pink-deep)}
 label.f{display:flex;flex-direction:column;gap:4px;font:700 12px var(--body)}
@@ -50,7 +50,9 @@ h2,h3{font-family:var(--head);font-weight:600}
 .side{background:var(--dark);color:var(--text-on-dark);padding:26px 20px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
 .main{padding:28px 32px 56px;min-width:0;max-width:1016px}
 .headline{margin:0;font:600 38px/1.05 var(--head)}
-.work{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:24px;align-items:start;margin-top:20px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:24px;align-items:start}
+.col{min-width:0}
+.addsec{margin-top:24px}
 
 /* sidebar */
 .logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
@@ -80,7 +82,8 @@ h2,h3{font-family:var(--head);font-weight:600}
 .bar-in{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border-radius:34px;padding:8px 8px 8px 24px}
 .bar-in textarea{flex:1 1 220px;width:auto;min-height:0;height:42px;max-height:160px;field-sizing:content;resize:none;border:0;border-radius:12px;background:transparent;padding:10px 0;white-space:pre;font-size:16px;line-height:22px}
 .bar-in textarea::placeholder{color:var(--text2)}
-.bar-in .btn.primary{padding:11px 26px}
+.bar-in textarea{flex-basis:100%}
+.bar-in .btn.primary{padding:11px 26px;margin-left:auto}
 .addmeta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 0 24px}
 .addmeta select{width:auto;border-radius:99px;padding:3px 10px;font-size:13px;background:var(--card)}
 
@@ -170,13 +173,16 @@ h2,h3{font-family:var(--head);font-weight:600}
 .bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .2s}
 .outs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .outs li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px 8px 14px;border-radius:14px;background:var(--ink-2)}
+.outs li{flex-wrap:wrap}
+.outs .acts{display:flex;flex-wrap:wrap;gap:6px}
+.outs .acts .btn:not(.blue){color:var(--text-on-dark);border-color:var(--muted-on-dark)}
 .outs .nm{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:13px}
 .outs .sz{display:block;font-weight:600;color:var(--muted-on-dark)}
 .note{border:2px dashed currentColor;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:13px}
 .note.info{border-style:solid}
 .welcome{margin:14px 0 0;padding:18px 22px;border-radius:30px;background:var(--card)}
 .welcome ol{margin:6px 0 10px;padding-left:1.3em}
-.main>.note.info{border:0;border-radius:99px;background:var(--card);padding:8px 24px;margin:14px 0 0}
+.col>.note.info{border:0;border-radius:99px;background:var(--card);padding:8px 24px;margin:14px 0 0}
 
 /* dialogs */
 .modal{position:fixed;inset:0;z-index:20;background:rgba(20,12,7,.6);display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
@@ -191,6 +197,8 @@ h2,h3{font-family:var(--head);font-weight:600}
 .frow input{margin:0;width:22px;height:22px;flex:none}
 .frow b{font:600 17px/1.2 var(--head)}
 .frow .d{font-size:13px;color:var(--text2)}
+#sendPanel h4{margin:18px 0 6px;font:600 18px var(--head)}
+#sendPanel label.f{margin-top:8px}
 .steps{margin:8px 0 12px;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 kbd{font:800 12px var(--body);border:1.5px solid currentColor;border-radius:6px;padding:0 .4em}
 pre.code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--field);border:2px solid var(--rule);border-radius:14px;padding:10px;font-size:12px;max-height:220px;overflow:auto}
@@ -213,7 +221,7 @@ summary{cursor:pointer;font-weight:800}
 .reader .embed,.reader .imgnote{border:1px dashed #000;padding:.4em .6em;text-align:center;font-style:italic;font-size:.85em}
 .reader .fig,.reader figure{text-align:center;margin:1em 0}.reader figcaption{font-size:.8em;font-style:italic}
 
-[data-theme=contrast] :is(.list,.bar-in,.welcome,.sheet,.main>.note.info){border:2px solid #000}
+[data-theme=contrast] :is(.list,.bar-in,.welcome,.sheet,.col>.note.info){border:2px solid #000}
 @media (max-width:1100px){
  .app{grid-template-columns:minmax(0,1fr)}
  .side{position:static;height:auto;overflow:visible;padding:18px 16px}
@@ -232,7 +240,6 @@ summary{cursor:pointer;font-weight:800}
  .rside{flex-direction:row;width:100%;justify-content:space-between;padding-left:46px}
  .headline{font-size:30px}
  .bar-in{padding:10px 14px;border-radius:26px}
- .bar-in textarea{flex-basis:100%}
  .bar-in .btn.primary{flex:1 1 100%}
  .addmeta{margin-left:4px}
 }
@@ -258,26 +265,8 @@ summary{cursor:pointer;font-weight:800}
 </aside>
 
 <main class="main">
-  <section aria-labelledby="hAdd">
-    <h2 class="headline" id="hAdd">Add something to read.</h2>
-    <div class="bar-in">
-      <textarea id="links" rows="1" aria-label="Paste links, one per line" placeholder="Paste links, one per line"></textarea>
-      <button class="btn sm" id="bFeed" type="button">Feed</button>
-      <button class="btn sm" id="bFiles" type="button">Files</button>
-      <button class="btn sm" id="bPaste" type="button">Paste source</button>
-      <button class="btn primary" id="bAdd" type="button">Add links</button>
-      <input type="file" id="fileIn" multiple hidden accept=".html,.htm,.xml,.rss,.atom,.opml,.txt,.json,text/html,text/xml,application/xml,application/json,text/plain">
-    </div>
-    <div class="addmeta"><label class="f row2">Save into <select id="addTo" aria-label="Folder to add into"></select></label><span class="status" id="addMsg" role="status"></span></div>
-  </section>
-  <div class="welcome" id="welcome" hidden><b>Your first article is in.</b>
-    <ol><li>It is already ticked below. Press the <b>Make EPUB</b> button.</li>
-    <li>Want more? Keep reading and press the E-Publisher button on any other article. Each one is added here.</li>
-    <li>Tick several and choose <b>Magazine</b> to put them in a single book.</li></ol>
-    <button class="btn sm blue" id="welcomeOk" type="button">Got it</button></div>
-  <p class="note info" id="extNote" hidden>Browser extension connected: links are read directly, with your own sign-ins, so most pages just work. Use the extension button on any article to save it here.</p>
-
   <div class="work">
+    <div class="col">
     <section class="list" aria-labelledby="listTitle">
       <div class="shelfhead">
         <div class="shelftitle"><h2 id="listTitle">All reading</h2><span id="listCount"></span></div>
@@ -292,6 +281,25 @@ summary{cursor:pointer;font-weight:800}
       </div>
       <ul class="items" id="items"></ul>
     </section>
+  <section class="addsec" aria-labelledby="hAdd">
+    <h2 class="headline" id="hAdd">Add something to read.</h2>
+    <div class="bar-in">
+      <textarea id="links" rows="1" aria-label="Paste links, one per line" placeholder="Paste links, one per line"></textarea>
+      <button class="btn sm" id="bFeed" type="button">Feed</button>
+      <button class="btn sm" id="bFiles" type="button">Files</button>
+      <button class="btn sm" id="bPaste" type="button">Paste source</button>
+      <button class="btn primary" id="bAdd" type="button">Add links</button>
+      <input type="file" id="fileIn" multiple hidden accept=".html,.htm,.xml,.rss,.atom,.opml,.txt,.json,text/html,text/xml,application/xml,application/json,text/plain">
+    </div>
+    <div class="addmeta"><label class="f row2">Save into <select id="addTo" aria-label="Folder to add into"></select></label><span class="status" id="addMsg" role="status"></span></div>
+  </section>
+  <div class="welcome" id="welcome" hidden><b>Your first article is in.</b>
+    <ol><li>It is already ticked in your list. Press the <b>Make EPUB</b> button.</li>
+    <li>Want more? Keep reading and press the E-Publisher button on any other article. Each one is added here.</li>
+    <li>Tick several and choose <b>Magazine</b> to put them in a single book.</li></ol>
+    <button class="btn sm blue" id="welcomeOk" type="button">Got it</button></div>
+  <p class="note info" id="extNote" hidden>Browser extension connected: links are read directly, with your own sign-ins, so most pages just work. Use the extension button on any article to save it here.</p>
+    </div>
 
     <aside class="make" aria-label="Make EPUB">
       <h2>Make an EPUB</h2>
@@ -313,7 +321,7 @@ summary{cursor:pointer;font-weight:800}
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <div id="notes"></div>
       <ul class="outs" id="outs"></ul>
-      <div class="minirow" id="zipRow" hidden><button class="btn blue" id="bZip" type="button">Download all as .zip</button></div>
+      <div class="minirow" id="zipRow" hidden><button class="btn blue" id="bZip" type="button">Download all as .zip</button><button class="btn" id="bSendAll" type="button">Send all to device</button></div>
       <div id="coverPick">
       <div class="covers" role="group" aria-label="Cover design">
         <button type="button" data-cover="classic" aria-pressed="true"><span class="th"><img alt=""></span>Classic</button>
@@ -404,6 +412,15 @@ summary{cursor:pointer;font-weight:800}
     <p>The X3 has a 3.7-inch greyscale screen at 528 × 792 pixels and a very small memory. The default profile makes small baseline JPEG pictures that fit that width, keeps the layout to simple styles the firmware can follow, and splits nothing into huge files. Copy the .epub files to the SD card (a magazine is one file, one book per article gives you many).</p></details>
   <details><summary>Colour and contrast</summary>
     <p>States are shown with symbols and words as well as colour: ✓ Ready, ✕ Problem, … Fetching, ○ Not fetched. Selected items get a ticked box, a tinted row and a number. Each state also has its own border style, so they stay clear without colour. Settings also has a high-contrast look and a calm mode.</p></details>
+</div></div>
+
+<!-- send to device -->
+<div class="modal" id="dSend" hidden role="dialog" aria-modal="true" aria-labelledby="tSend"><div class="sheet">
+  <div class="mhead"><h3 id="tSend">Send to device</h3><button class="btn" type="button" data-close aria-label="Close">✕</button></div>
+  <p class="hint" id="sendWhat"></p>
+  <label class="f">Your reader<select id="sendDevice"></select></label>
+  <div id="sendPanel"></div>
+  <div class="status" id="sendMsg" role="status" aria-live="polite"></div>
 </div></div>
 
 <!-- preview -->

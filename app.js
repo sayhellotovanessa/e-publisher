@@ -1044,7 +1044,7 @@ function renderMakeInfo(){renderCoverPreview();
 }
 function renderOuts(){
   const o=S.outputs;
-  $('#outs').innerHTML=o.map((x,i)=>'<li><span class="nm">'+esc(x.name)+'<span class="sz">'+fmtBytes(x.blob.size)+(x.notes?' · '+esc(x.notes):'')+'</span></span><button class="btn sm blue" type="button" data-dl="'+i+'">Download</button></li>').join('');
+  $('#outs').innerHTML=o.map((x,i)=>'<li><span class="nm">'+esc(x.name)+'<span class="sz">'+fmtBytes(x.blob.size)+(x.notes?' · '+esc(x.notes):'')+'</span></span><span class="acts"><button class="btn sm blue" type="button" data-dl="'+i+'">Download</button><button class="btn sm" type="button" data-to="'+i+'">Send to device</button></span></li>').join('');
   $('#zipRow').hidden=o.length<2;
 }
 function renderAll(){renderFolders();renderItems();renderOuts()}
@@ -1052,7 +1052,7 @@ function renderAll(){renderFolders();renderItems();renderOuts()}
 /* =============== adding things =============== */
 let toastT=0;
 function toast(msg,bad){const t=$('#toast');t.textContent=(bad?'\u2715 ':'\u2713 ')+msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,5000)}
-function goTo(folderId){if(S.view!=='all')S.view=folderId||'inbox';S.q='';$('#q').value='';renderAll();const f=$('#items');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'})}
+function goTo(folderId){if(S.view!=='all')S.view=folderId||'inbox';S.q='';$('#q').value='';renderAll();const f=$('.list');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'})}
 const folderName=id=>id?((S.folders.find(f=>f.id===id)||{}).name||'folder'):'Inbox';
 function addItems(list,folderId){
   const have=new Set(S.items.map(i=>i.url&&normUrl(i.url)).filter(Boolean));
@@ -1236,6 +1236,93 @@ async function preview(it){
   }
 }
 
+/* =============== send to device =============== */
+const SEND_DEVICES=[['kindle','Kindle'],['kobo','Kobo or tolino'],['xteink','Xteink X3 or X4'],['pocketbook','PocketBook'],['boox','Boox'],['remarkable','reMarkable'],['usb','Nook or another reader (cable)']];
+/* webmail compose pages, so no desktop mail program is needed. None of them lets a link attach a file. */
+const MAIL={
+  gmail:['Gmail',(to,su,body)=>'https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+su+'&body='+body],
+  outlook:['Outlook.com / Hotmail',(to,su,body)=>'https://outlook.live.com/mail/0/deeplink/compose?to='+to+'&subject='+su+'&body='+body],
+  office:['Outlook (work or school)',(to,su,body)=>'https://outlook.office.com/mail/deeplink/compose?to='+to+'&subject='+su+'&body='+body],
+  yahoo:['Yahoo Mail',(to,su,body)=>'https://compose.mail.yahoo.com/?to='+to+'&subject='+su+'&body='+body]
+};
+let sending=[];
+const sendBtn=(act,label,cls)=>'<button class="btn '+(cls||'blue')+'" type="button" data-send="'+act+'">'+label+'</button>';
+const field=(id,label,value,ph,type)=>'<label class="f">'+label+'<input type="'+(type||'text')+'" id="'+id+'" value="'+esc(value||'')+'" placeholder="'+ph+'" autocomplete="off" spellcheck="false"></label>';
+const saveWord=()=>sending.length>1?'Save the books':'Save the book';
+const mailBlock=(key,label,ph)=>field('sendAddr',label,S.set[key],ph,'email')+
+  '<label class="f">Your email<select id="sendMail">'+Object.entries(MAIL).map(([id,m])=>'<option value="'+id+'"'+(S.set.mailApp===id?' selected':'')+'>'+m[0]+'</option>').join('')+'</select></label>'+
+  '<ol class="steps"><li>Press the button. The '+(sending.length>1?'books are':'book is')+' saved to your computer and a new email opens with the address filled in.</li><li><b>Drag the saved file'+(sending.length>1?'s':'')+' into the email</b> and send. A link cannot attach files for you.</li></ol>'+
+  '<div class="addrow">'+sendBtn('mail',saveWord()+' and write the email')+'</div>';
+const PANELS={
+  kindle:()=>'<h4>Easiest: Amazon’s upload page</h4><ol class="steps"><li>Press the button, then sign in to Amazon if asked.</li><li>Drag the saved file onto the page and send. It takes EPUB files up to 200 MB.</li></ol><div class="addrow">'+sendBtn('kindleweb',saveWord()+' and open Send to Kindle')+'</div>'+
+    '<h4>Or by email (up to 50 MB)</h4><p class="hint">Find your Kindle’s address in Amazon under Manage Your Content and Devices, Preferences, Personal Document Settings. Your own email address must be on the approved list there.</p>'+mailBlock('kindleMail','Your Send to Kindle address','name@kindle.com'),
+  kobo:()=>'<h4>Wireless, any model with a web browser</h4><ol class="steps"><li>On the reader, open its web browser and go to <b>send.djazz.se</b>. It shows a 4-character key.</li><li>Press the button, type that key on the page, choose the saved file and upload. The download link appears on the reader.</li></ol><div class="addrow">'+sendBtn('bookdrop',saveWord()+' and open BookDrop')+'</div><p class="hint">BookDrop is a free service run by someone else, not by Kobo or E-Publisher. Your file passes through its server. Up to 50 MB per file.</p>'+
+    '<h4>Or through Dropbox or Google Drive</h4><p class="hint">Some newer Kobo models can sync books from these. If yours shows the option, save the book into the Kobo folder there and sync the reader.</p><div class="addrow">'+sendBtn('save',saveWord(),'btn')+'</div>',
+  xteink:()=>'<h4>Direct over Wi-Fi (CrossPoint firmware)</h4><ol class="steps"><li>On the reader choose <b>File Transfer</b>, then <b>Join Network</b>, on the same Wi-Fi as this computer.</li><li>Press the button. If it cannot find the reader, type the address shown on its screen.</li></ol>'+field('sendHost','Reader address',S.set.xtHost||'crosspoint.local','crosspoint.local')+'<div class="addrow">'+(EXT?sendBtn('xteink',sending.length>1?'Send the books to my Xteink':'Send to my Xteink'):'')+sendBtn('xtpage','Open the reader’s page','btn')+'</div>'+
+    '<p class="hint">With the original Xteink firmware, copy the file to the SD card or use the Xteink phone app.</p><div class="addrow">'+sendBtn('save',saveWord(),'btn')+'</div>',
+  pocketbook:()=>'<h4>Send-to-PocketBook email</h4><p class="hint">On the reader, turn on Send-to-PocketBook in Settings, under accounts and synchronisation. It gives your reader its own email address.</p>'+mailBlock('pbMail','Your reader’s address','name@pbsync.com'),
+  boox:()=>'<h4>BooxDrop over Wi-Fi</h4><ol class="steps"><li>Open <b>BooxDrop</b> on the reader, on the same Wi-Fi as this computer. It shows an address.</li><li>Type the address below, press the button and drop the saved file on the page.</li></ol>'+field('sendHost','Address shown on the reader',S.set.booxHost,'192.168.1.20:8085')+'<div class="addrow">'+sendBtn('boox',saveWord()+' and open BooxDrop')+'</div>',
+  remarkable:()=>'<h4>reMarkable web upload</h4><ol class="steps"><li>Press the button and sign in if asked.</li><li>Drag the saved file onto My files. It syncs to your tablet. Up to 100 MB.</li></ol><div class="addrow">'+sendBtn('remarkable',saveWord()+' and open my.remarkable.com')+'</div>',
+  usb:()=>'<h4>With a USB cable</h4><ol class="steps"><li>Save the file.</li><li>Plug the reader into this computer. It appears like a USB stick.</li><li>Copy the file onto it, then eject it before unplugging.</li></ol><div class="addrow">'+sendBtn('save',saveWord())+'</div>'
+};
+function drawSend(){
+  const id=PANELS[S.set.sendTo]?S.set.sendTo:(S.set.device==='x3'||S.set.device==='x4')?'xteink':'kindle';
+  $('#sendDevice').value=id;$('#sendPanel').innerHTML=PANELS[id]();sendMsg('');
+}
+function openSend(books){
+  sending=books;
+  $('#sendWhat').textContent=books.length>1?books.length+' books':books[0].name+' ('+fmtBytes(books[0].blob.size)+')';
+  drawSend();openModal('dSend');
+}
+function sendMsg(t,bad){const m=$('#sendMsg');m.textContent=t?(bad?'✕ ':'✓ ')+t:''}
+function hostFrom(v){const h=String(v||'').trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'');return /^[A-Za-z0-9.-]+(:\d{1,5})?$/.test(h)?h:''}
+async function saveBooks(){for(const b of sending){await saveBlob(b.blob,b.name);if(sending.length>1)await sleep(300)}}
+const openTab=u=>window.open(u,'_blank','noopener,noreferrer');
+async function timedFetch(u,opts,ms){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{return await fetch(u,{credentials:'omit',signal:ac.signal,...opts})}finally{clearTimeout(t)}}
+/* CrossPoint's documented upload: POST /upload?path=/ with the file as form data */
+async function sendToXteink(host,btn){
+  btn.disabled=true;sendMsg('Looking for the reader …');
+  let done=0;
+  try{
+    let ok=false;
+    try{const r=await timedFetch('http://'+host+'/api/status',{},8000);ok=r.ok&&!!(await r.json()).version}catch(e){}
+    if(!ok)throw new Error('No reader answered at '+host+'. Check it is in File Transfer mode on the same Wi-Fi, or type the address shown on its screen.');
+    for(const b of sending){
+      sendMsg('Sending '+(done+1)+' of '+sending.length+' …');
+      const form=new FormData();form.append('file',b.blob,b.name);
+      let r;try{r=await timedFetch('http://'+host+'/upload?path=/',{method:'POST',body:form},180000)}catch(e){throw new Error('The connection to the reader was lost.')}
+      if(!r.ok){const why=(await r.text().catch(()=>'')).slice(0,120);throw new Error(/already exists/i.test(why)?'“'+b.name+'” is already on the reader.':'The reader did not accept the file'+(why?': '+why:'.'))}
+      done++;
+    }
+    sendMsg(done>1?done+' books sent to your reader':'Sent to your reader');
+  }catch(e){sendMsg((done?done+' sent. ':'')+e.message,true)}
+  finally{btn.disabled=false}
+}
+async function onSend(btn){
+  const act=btn.dataset.send,host=$('#sendHost');
+  const web={kindleweb:'https://www.amazon.com/sendtokindle',bookdrop:'https://send.djazz.se/',remarkable:'https://my.remarkable.com/'};
+  let url=web[act]||'';
+  if(act==='xteink'||act==='xtpage'||act==='boox'){
+    const h=hostFrom(host.value);if(!h){sendMsg('Type the address shown on the reader.',true);host.focus();return}
+    S.set[act==='boox'?'booxHost':'xtHost']=h;save();
+    if(act==='xteink')return sendToXteink(h,btn);
+    url='http://'+h+'/'+(act==='xtpage'?'files':'');
+  }
+  if(act==='mail'){
+    const addr=$('#sendAddr').value.trim();
+    if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(addr)){sendMsg('Type your reader’s email address first.',true);$('#sendAddr').focus();return}
+    S.set[$('#sendDevice').value==='pocketbook'?'pbMail':'kindleMail']=addr;S.set.mailApp=$('#sendMail').value;save();
+    const e=encodeURIComponent;
+    url=(MAIL[S.set.mailApp]||MAIL.gmail)[1](e(addr),e(sending.length>1?sending.length+' books':sending[0].title||sending[0].name),e('Attach: '+sending.map(b=>b.name).join(', ')));
+  }
+  try{
+    const saving=saveBooks(); // start the download first, while the click still counts
+    if(url)openTab(url);
+    await saving;
+    sendMsg(act==='save'?'Saved to your downloads':'Saved to your downloads. Finish in the new tab');
+  }catch(e){sendMsg('Not saved: '+(e.message||'cancelled'),true)}
+}
+
 /* =============== settings & wiring =============== */
 function applyTheme(){document.documentElement.setAttribute('data-theme',S.set.theme);$('#app').classList.toggle('calm',!!S.set.calm)}
 function readSettings(){
@@ -1416,6 +1503,11 @@ function init(){
   renderCoverPreview();
   $('#bStop').onclick=()=>{S.cancel=true;status('Stopping …')};
   $('#outs').addEventListener('click',async e=>{const b=e.target.closest('[data-dl]');if(!b)return;const o=S.outputs[+b.getAttribute('data-dl')];try{const r=await saveBlob(o.blob,o.name);status(r==='saved'?'Saved '+o.name:'Download started for '+o.name)}catch(er){status('Not saved: '+(er.message||'cancelled'),true)}});
+  $('#outs').addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b)openSend([S.outputs[+b.getAttribute('data-to')]])});
+  $('#bSendAll').onclick=()=>openSend(S.outputs.slice());
+  $('#sendDevice').innerHTML=SEND_DEVICES.map(([id,nm])=>'<option value="'+id+'">'+nm+'</option>').join('');
+  $('#sendDevice').onchange=e=>{S.set.sendTo=e.target.value;save();drawSend()};
+  $('#sendPanel').addEventListener('click',e=>{const b=e.target.closest('[data-send]');if(b)onSend(b)});
   $('#bZip').onclick=async()=>{
     const z=new JSZip();const used=new Set();
     S.outputs.forEach(o=>{let n=o.name,k=1;while(used.has(n))n=o.name.replace(/\.epub$/,'')+' '+(++k)+'.epub';used.add(n);z.file(n,o.blob,{compression:'STORE'})});
